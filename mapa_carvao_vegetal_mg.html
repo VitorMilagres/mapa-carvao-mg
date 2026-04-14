@@ -1,0 +1,72 @@
+
+<div style="display:flex; gap:0; width:100%; font-family: var(--font-sans);">
+  <div id="map-container" style="flex:1; min-width:0;"></div>
+  <div id="legend" style="width:170px; flex-shrink:0; padding:16px 12px; display:flex; flex-direction:column; justify-content:center; gap:6px; font-size:12px; color:var(--color-text-secondary);"></div>
+</div>
+<div id="tooltip" style="position:absolute; background:var(--color-background-primary); border:0.5px solid var(--color-border-secondary); border-radius:6px; padding:7px 10px; font-size:12px; color:var(--color-text-primary); pointer-events:none; display:none; z-index:100; max-width:200px;"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+const data = {"Abadia dos Dourados":135,"Abaeté":71410,"Abre Campo":390,"Acaiaca":283,"Açucena":27,"Água Boa":3453,"Aguanil":30,"Águas Vermelhas":36017,"Aiuruoca":9315,"Além Paraíba":41,"Alfenas":440,"Alfredo Vasconcelos":1186,"Almenara":0,"Alto Rio Doce":15438,"Alvinópolis":32325,"Alvorada de Minas":266,"Amparo do Serra":50,"Andrelândia":56144,"Angelândia":3378,"Antônio Carlos":3027,"Antônio Dias":18761,"Araçaí":2930,"Aracitaba":234,"Araçuaí":896,"Araguari":28,"Arantina":750,"Araponga":422,"Araújos":2286,"Araxá":3417,"Arcos":3960,"Aricanduva":1810,"Arinos":23833,"Augusto de Lima":9205,"Baldim":2833,"Bambuí":10200,"Barão de Cocais":6950,"Barão do Monte Alto":440,"Barbacena":5900,"Barra Longa":2530,"Barroso":1225,"Bela Vista de Minas":606,"Belo Horizonte":0,"Belo Oriente":105,"Belo Vale":350,"Berilo":7510,"Berizal":2210,"Betim":310,"Bias Fortes":550,"Biquinhas":1630,"Boa Esperança":580,"Bocaiúva":118000,"Bom Despacho":41700,"Bom Jardim de Minas":11230,"Bom Jesus do Amparo":3002,"Bom Sucesso":12455,"Bonfim":174,"Bonfinópolis de Minas":3150,"Bonito de Minas":12695,"Botumirim":110000,"Brasilândia de Minas":38880,"Brasília de Minas":750,"Brás Pires":3470,"Braúnas":100,"Brumadinho":144,"Buenópolis":3900,"Buritis":1830,"Buritizeiro":262000,"Cachoeira de Pajeú":1020,"Caetanópolis":210,"Caeté":2370,"Cajuri":237,"Camacho":2415,"Campanha":0,"Campo Belo":1625,"Campo do Meio":70,"Campos Altos":10780,"Campos Gerais":1510,"Canaã":78,"Candeias":1367,"Cantagalo":710,"Caparaó":22,"Capela Nova":860,"Capelinha":18235,"Capitólio":322,"Caranaíba":1880,"Carandaí":23545,"Carangola":5,"Caratinga":5170,"Carbonita":150451,"Carlos Chagas":80,"Carmésia":3227,"Carmo da Cachoeira":1082,"Carmo da Mata":82,"Carmo do Cajuru":1755,"Carmo do Paranaíba":681,"Carmo do Rio Claro":1008,"Carmópolis de Minas":940,"Carrancas":14650,"Carvalhos":750,"Casa Grande":1632,"Catas Altas":2553,"Catas Altas da Noruega":3634,"Catuji":4307,"Caxambu":1250,"Cedro do Abaeté":407,"Chácara":513,"Chapada do Norte":4910,"Chapada Gaúcha":1250,"Cipotânea":2153,"Claro dos Poções":4282,"Cláudio":11240,"Coimbra":75,"Coluna":2540,"Conceição da Aparecida":66,"Conceição do Mato Dentro":2984,"Conceição do Pará":30,"Conceição do Rio Verde":245,"Congonhal":123,"Congonhas":275,"Congonhas do Norte":1273,"Conselheiro Lafaiete":4640,"Conselheiro Pena":1012,"Contagem":0,"Coração de Jesus":44800,"Cordisburgo":4265,"Cordislândia":300,"Corinto":31900,"Coroaci":4900,"Coromandel":2500,"Coronel Fabriciano":1691,"Coronel Murta":1250,"Coronel Xavier Chaves":170,"Córrego Danta":1363,"Couto de Magalhães de Minas":14705,"Cristais":5190,"Cristália":25520,"Cristiano Otoni":1225,"Crucilândia":162,"Cruzeiro da Fortaleza":720,"Cruzília":432,"Curral de Dentro":17846,"Curvelo":192000,"Datas":1507,"Descoberto":41,"Desterro de Entre Rios":5500,"Desterro do Melo":880,"Diamantina":67100,"Diogo de Vasconcelos":1250,"Dionísio":16500,"Divinésia":540,"Divino das Laranjeiras":165,"Divinolândia de Minas":1525,"Divinópolis":22180,"Divisa Alegre":340,"Divisópolis":4650,"Dom Joaquim":870,"Dom Silvério":1550,"Dores de Campos":4725,"Dores de Guanhães":825,"Dores do Indaiá":8470,"Dores do Turvo":5900,"Durandé":550,"Elói Mendes":2310,"Engenheiro Navarro":6172,"Entre Rios de Minas":5400,"Esmeraldas":1060,"Estrela do Indaiá":140,"Felício dos Santos":374,"Felixlândia":81000,"Ferros":7725,"Florestal":51,"Formiga":2210,"Formoso":1810,"Francisco Dumont":22900,"Francisco Sá":2170,"Frei Lagonegro":480,"Fruta de Leite":8550,"Frutal":160,"Funilândia":365,"Gonzaga":610,"Gouveia":1800,"Governador Valadares":530,"Grão Mogol":84800,"Guanhães":8800,"Guapé":2130,"Guaraciaba":5300,"Guaraciama":7400,"Guarda-Mor":515,"Guimarânia":75,"Guiricema":5,"Ibertioga":3020,"Ibiá":3315,"Ibiaí":980,"Ibituruna":130,"Igarapé":335,"Ilicínea":1660,"Indaiabira":18267,"Ingaí":9420,"Inhaúma":2320,"Inimutaba":1980,"Ipanema":23,"Ipatinga":122,"Itabira":4970,"Itabirito":1150,"Itacambira":103500,"Itaguara":1900,"Itaipé":1190,"Itajubá":14,"Itamarandiba":369589,"Itamarati de Minas":135,"Itambé do Mato Dentro":88,"Itapagipe":73,"Itapecerica":9197,"Itatiaiuçu":263,"Itaúna":1250,"Itaverava":1510,"Itinga":228,"Itumirim":1570,"Itutinga":970,"Jaboticatubas":716,"Jaguaraçu":38,"Januária":6112,"Jeceaba":5450,"Jequeri":59,"Jequitaí":5540,"Jequitibá":1110,"Jequitinhonha":2840,"Joaíma":70,"João Monlevade":3360,"João Pinheiro":330470,"Joaquim Felício":7650,"José Gonçalves de Minas":1170,"José Raydan":2310,"Josenópolis":64500,"Nova União":1330,"Juiz de Fora":2485,"Ladainha":1920,"Lagamar":205,"Lagoa da Prata":1775,"Lagoa dos Patos":520,"Lagoa Dourada":13100,"Lagoa Formosa":630,"Lagoa Grande":12705,"Lagoa Santa":180,"Lajinha":35,"Lamim":6080,"Laranjal":747,"Lassance":191500,"Lavras":870,"Leandro Ferreira":1335,"Leme do Prado":421,"Leopoldina":990,"Liberdade":1250,"Lima Duarte":138,"Luminárias":890,"Luz":6596,"Madre de Deus de Minas":5680,"Malacacheta":1580,"Manhuaçu":46,"Maravilhas":12805,"Mar de Espanha":674,"Mariana":14400,"Marilac":0,"Maripá de Minas":69,"Marliéria":200,"Martinho Campos":66044,"Materlândia":185,"Mateus Leme":70,"Matozinhos":3120,"Medeiros":16140,"Mercês":5835,"Mesquita":150,"Minas Novas":168489,"Minduri":5500,"Mirabela":2210,"Moema":1345,"Monsenhor Paulo":550,"Monte Carmelo":1540,"Monte Santo de Minas":770,"Montes Claros":16727,"Montezuma":39815,"Morada Nova de Minas":79710,"Morro da Garça":19210,"Morro do Pilar":700,"Muriaé":0,"Nazareno":1080,"Ninheira":22625,"Nova Era":2030,"Nova Lima":2270,"Novorizonte":2800,"Novo Cruzeiro":7438,"Novo Oriente de Minas":392,"Olhos-d'Água":66850,"Oliveira":9300,"Oliveira Fortes":438,"Oratórios":0,"Ouro Branco":1090,"Ouro Preto":19585,"Padre Carvalho":916,"Padre Paraíso":485,"Paineiras":29292,"Pains":800,"Palma":380,"Papagaios":16841,"Paracatu":44391,"Pará de Minas":1375,"Paraopeba":42753,"Passabém":253,"Passa Tempo":2055,"Passos":138,"Patis":35,"Patos de Minas":14830,"Patrocínio":3655,"Paula Cândido":1923,"Paulistas":47,"Peçanha":22410,"Pedra Azul":3995,"Pedra do Anta":246,"Pedra do Indaiá":1931,"Perdigão":2295,"Periquito":63,"Piedade do Rio Grande":2627,"Piedade dos Gerais":181,"Pimenta":666,"Pintópolis":3063,"Piracema":352,"Piranga":19775,"Pirapora":3191,"Pitangui":8192,"Piumhi":4573,"Poços de Caldas":1222,"Pocrane":265,"Pompéu":107615,"Ponte Nova":1852,"Ponto dos Volantes":4742,"Porto Firme":8550,"Poté":1930,"Prados":4270,"Prata":860,"Pratinha":1643,"Presidente Bernardes":4020,"Presidente Juscelino":1480,"Presidente Kubitschek":2510,"Presidente Olegário":24267,"Prudente de Morais":1160,"Quartel Geral":39270,"Queluzito":1180,"Raul Soares":30,"Recreio":640,"Reduto":152,"Resende Costa":20950,"Ressaquinha":4965,"Riachinho":7590,"Riacho dos Machados":22210,"Rio Casca":971,"Rio Espera":2550,"Rio Novo":50,"Rio Paranaíba":590,"Rio Pardo de Minas":102250,"Rio Piracicaba":14930,"Rio Pomba":15,"Rio Preto":129,"Rio Vermelho":853,"Ritápolis":7644,"Rubelita":3350,"Sabará":86,"Sabinópolis":5045,"Sacramento":1385,"Salinas":5340,"Santa Bárbara":15640,"Santa Bárbara do Monte Verde":1651,"Santa Bárbara do Tugúrio":352,"Santa Cruz de Salinas":3765,"Santa Cruz do Escalvado":202,"Santa Efigênia de Minas":574,"Santa Fé de Minas":18665,"Santa Maria de Itabira":3410,"Santa Maria do Suaçuí":2620,"Santana de Pirapama":319,"Santana do Garambéu":6195,"Santana do Paraíso":690,"Santana dos Montes":720,"Santa Rita de Ibitipoca":9638,"Santa Rita do Sapucaí":133,"Santo Antônio do Amparo":7053,"Santo Antônio do Itambé":730,"Santo Antônio do Jacinto":0,"Santo Antônio do Monte":4455,"Santo Antônio do Retiro":7595,"Santos Dumont":1430,"São Bento Abade":3950,"São Brás do Suaçuí":1475,"São Domingos do Prata":12130,"São Francisco":0,"São Francisco de Paula":177,"São Geraldo":659,"São Gonçalo do Abaeté":81804,"São Gonçalo do Pará":563,"São Gonçalo do Rio Abaixo":1083,"São Gonçalo do Rio Preto":983,"São Gonçalo do Sapucaí":375,"São Gotardo":800,"São João da Lagoa":11345,"São João da Ponte":3390,"São João del Rei":25361,"São João Evangelista":1476,"São João do Paraíso":70330,"Senador Modestino Gonçalves":14100,"Senhora de Oliveira":6790,"Senhora do Porto":1900,"Senhora dos Remédios":220,"Seritinga":2628,"Serra Azul de Minas":245,"Serra dos Aimorés":492,"Serranos":302,"Serro":1630,"Sete Lagoas":9340,"Silveirânia":430,"Simonésia":246,"São Miguel do Anta":532,"São Pedro do Suaçuí":828,"São Roque de Minas":5885,"São Sebastião da Vargem Alegre":53,"São Sebastião do Maranhão":769,"São Sebastião do Oeste":863,"São Sebastião do Paraíso":790,"São Tiago":5150,"São Tomé das Letras":4715,"São Vicente de Minas":9340,"Sardoá":1150,"Setubinha":3264,"Sem-Peixe":127,"Senador Firmino":2602,"Taiobeiras":89230,"Taparuba":645,"Tapira":1310,"Tapiraí":1681,"Taquaraçu de Minas":270,"Teixeiras":2175,"Teófilo Otoni":1755,"Timóteo":885,"Tiros":8930,"Tocantins":260,"Toledo":2470,"Três Corações":1725,"Três Marias":207000,"Três Pontas":1250,"Turmalina":118625,"Ubá":1850,"Ubaporanga":19,"Uberaba":1715,"Uberlândia":1605,"Unaí":6155,"Urucuia":7550,"Vargem Alegre":71,"Vargem Grande do Rio Pardo":9056,"Varginha":560,"Varjão de Minas":125,"Várzea da Palma":64161,"Vazante":95529,"Veredinha":67621,"Veríssimo":168,"Viçosa":6006,"Virgínia":2182,"Virginópolis":3501,"Virgolândia":372,"Wenceslau Braz":0};
+
+const breaks = [0, 1, 1000, 10000, 50000, 100000, 200000, Infinity];
+const colors  = ["#e8e4d9","#C0DD97","#8CC43A","#5A9E1B","#3B6D11","#BA7517","#7a3800"];
+const labels  = ["Sem produção","1 – 999 t","1.000 – 9.999 t","10.000 – 49.999 t","50.000 – 99.999 t","100.000 – 199.999 t","≥ 200.000 t"];
+
+function classify(v){
+  for(let i=0;i<breaks.length-1;i++) if(v>=breaks[i] && v<breaks[i+1]) return i;
+  return 0;
+}
+function colorFor(v){ return colors[classify(v)]; }
+
+function normalize(name){
+  return name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
+    .replace(/\s+/g," ").trim();
+}
+
+const normData = {};
+Object.entries(data).forEach(([k,v])=> normData[normalize(k)]=v);
+
+const tooltip = document.getElementById("tooltip");
+const width=620, height=620;
+const svg = d3.select("#map-container").append("svg")
+  .attr("viewBox",`0 0 ${width} ${height}`).attr("width","100%").attr("height","auto");
+
+const projection = d3.geoMercator().center([-44.5,-18.5]).scale(2400).translate([width/2,height/2]);
+const path = d3.geoPath(projection);
+
+d3.json("https://cdn.jsdelivr.net/gh/tbrugz/geodata-br@master/geojson/geojs-31-mun.json").then(geojson=>{
+  svg.selectAll("path").data(geojson.features).join("path")
+    .attr("d", path)
+    .attr("stroke","#fff").attr("stroke-width","0.3")
+    .attr("fill", d=>{
+      const n = normalize(d.properties.name || d.properties.NOME || "");
+      const v = normData[n] ?? 0;
+      return colorFor(v);
+    })
+    .on("mousemove", function(event, d){
+      const n = normalize(d.properties.name || d.properties.NOME || "");
+      const v = normData[n] ?? "—";
+      const name = d.properties.name || d.properties.NOME || "?";
+      tooltip.style.display="block";
+      tooltip.style.left=(event.offsetX+14)+"px";
+      tooltip.style.top=(event.offsetY-10)+"px";
+      tooltip.innerHTML=`<strong>${name}</strong><br>${typeof v==="number"? v.toLocaleString("pt-BR")+" t":"Sem dado"}`;
+      d3.select(this).attr("stroke","#333").attr("stroke-width","1");
+    })
+    .on("mouseleave", function(){
+      tooltip.style.display="none";
+      d3.select(this).attr("stroke","#fff").attr("stroke-width","0.3");
+    });
+}).catch(e=> svg.append("text").attr("x",10).attr("y",30).text("Erro ao carregar mapa: "+e.message));
+
+const leg = document.getElementById("legend");
+leg.innerHTML = `<div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px;">Carvão vegetal<br>de eucalipto (t)</div>`;
+labels.forEach((lbl,i)=>{
+  leg.innerHTML += `<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+    <span style="width:16px;height:16px;border-radius:2px;background:${colors[i]};display:inline-block;flex-shrink:0;"></span>
+    <span style="font-size:11px;color:var(--color-text-secondary);">${lbl}</span>
+  </div>`;
+});
+leg.innerHTML += `<div style="margin-top:12px;font-size:10px;color:var(--color-text-tertiary);">Passe o mouse sobre o município para ver o valor.</div>`;
+</script>
